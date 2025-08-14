@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CF Marte Soyapango - Sitio Oficial</title>
+    <style>
+        /* ESTILOS GENERALES */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* HEADER */
+        header {
+            background-color: #041525;
+            color: white;
+            padding: 15px 0;
+        }
+        
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: #6e0e0e;
+        }
+        
+        .user-menu {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .user-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+        }
+        
+        /* NAVEGACIÓN */
+        nav {
+            background-color: #4b0808;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            padding: 15px 0;
+        }
+        
+        .nav-center {
+            text-align: center;
+        }
+        
+        .nav-center-text {
+            color: rgb(12, 31, 116);
+            font-size: 24px;
+            font-weight: bold;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-center-text:hover {
+            color: #6d0d0d;
+        }
+        
+        /* SECCIONES */
+        .section {
+            padding: 60px 0;
+        }
+        
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 40px;
+            text-align: center;
+            color: #004d98;
+        }
+        
+        /* TARJETAS */
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card-img {
+            height: 200px;
+            background-color: #ddd;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: #666;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #004d98;
+        }
+        
+        .card-text {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+        
+        /* FOOTER */
+        footer {
+            background-color: #004d98;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-contact {
+            text-align: center;
+        }
+        
+        .footer-contact h3 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #a50044;
+        }
+        
+        .contact-item {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .contact-icon {
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255,255,255,0.2);
+            border-radius: 50%;
+        }
+        
+        .contact-text {
+            font-size: 16px;
+        }
+        
+        .contact-link {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-link:hover {
+            color: #a50044;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.2);
+            font-size: 14px;
+        }
+        
+        /* SLIDER */
+        .slider {
+            position: relative;
+            height: 500px;
+            overflow: hidden;
+            background-color: #004d98;
+        }
+        
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 1s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .slide.active {
+            opacity: 1;
+        }
+        
+        .slider-nav {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+        }
+        
+        .slider-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .slider-dot.active {
+            background-color: white;
+        }
+        
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .logo-container {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .nav-center-text {
+                font-size: 18px;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header>
+        <div class="container">
+            <div class="header-top">
+                <div class="logo-container">
+                    <img src="https://scontent.fsal2-2.fna.fbcdn.net/v/t39.30808-6/456570681_506048415508081_3529630353052525664_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=cWBQw3e-vi8Q7kNvwHfUqsb&_nc_oc=AdmASq6CgBFtfYZlcwOGOs7V3v5waNs2M2se92_SUTTWyU92TrNOETrkSdn2bg2bUuM&_nc_zt=23&_nc_ht=scontent.fsal2-2.fna&_nc_gid=4qVSm-UNqaHU5Unl4MywGA&oh=00_AfVTCmtNEra6069BBwwJm0b7P94K2zFikNWRAWa1qlJJhQ&oe=689C8DB4" alt="Logo CF Marte Soyapango" class="logo-img">
+                    <div class="logo">CF Marte Soyapango</div>
+                </div>
+                <div class="user-menu">
+                   
+                </div>
+            </div>
+        </div>
+        
+        <nav>
+            <div class="container">
+                <div class="nav-center">
+                    <a href="#" class="nav-center-text">Somos CF MARTE SOYAPANGO, una oportunidad para jovenes soñadores.</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <!-- SLIDER -->
+    <div class="slider">
+        <div class="slide active">
+            <img src="https://scontent.fsal2-1.fna.fbcdn.net/v/t39.30808-6/527707070_758681436911443_7064841729373991736_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=V8IihRcCezoQ7kNvwFGHfhv&_nc_oc=AdnQLehqitusUBJJArCDV1-5kcRAbmtwVbhLxOy9--5iNJOgPP2K0O2gS21T8LqZaKo&_nc_zt=23&_nc_ht=scontent.fsal2-1.fna&_nc_gid=qFzXvVLBPZZnY8FOL_YTfA&oh=00_AfVjKQphjRhRp-jgji--vPTuHV6o3bzuDfuJnFGmLXte2g&oe=689C7F5C" alt="Imagen 1">
+        </div>
+        <div class="slide">
+            <img src="https://scontent.fsal2-2.fna.fbcdn.net/v/t39.30808-6/527306112_757739420338978_3237315041149465512_n.jpg?_nc_cat=104&ccb=1-7&_nc_sid=833d8c&_nc_ohc=6NgiiGF7tqsQ7kNvwHrLcsK&_nc_oc=Adlok20r6VFdAIZofXrVKoGFSoE8upOPcMC801DpPNVcW6aCY4lOBYOlxkBaLteyXoA&_nc_zt=23&_nc_ht=scontent.fsal2-2.fna&_nc_gid=ZW8swHOwXj4yMAT21hAQEQ&oh=00_AfW6HgCBJDvis5Z6dZ9tkat4UyGXJFOT80UKZDf17XCuVQ&oe=689C84E9" alt="Imagen 2">
+        </div>
+        <div class="slide">
+            <img src="https://scontent.fsal3-1.fna.fbcdn.net/v/t39.30808-6/524585679_751410557638531_10448743414746963_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=833d8c&_nc_ohc=2bQF14LoPFYQ7kNvwGxPEaj&_nc_oc=AdkDA5loFNHaewGn92jSYHZhEtYsb4OE6wjEAjoLyAl_RGLyDsyonaKZwpqj2oBD39A&_nc_zt=23&_nc_ht=scontent.fsal3-1.fna&_nc_gid=3BMfLxqj6f_ih9LvKGanHQ&oh=00_AfXebIeAYhinZMuWa1UqVMjsOcKER8LoCIDk805mxxfeYQ&oe=689C834A" alt="Imagen 3">
+        </div>
+        <div class="slider-nav">
+            <div class="slider-dot active" data-slide="0"></div>
+            <div class="slider-dot" data-slide="1"></div>
+            <div class="slider-dot" data-slide="2"></div>
+        </div>
+    </div>
+    <!-- NOTICIAS -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">ÚLTIMAS NOTICIAS</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal11-1.fna.fbcdn.net/v/t39.30808-6/527884604_758681546911432_6157966481748705370_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Bp4fpWkME8AQ7kNvwGBRzIm&_nc_oc=Adlw99br7_hB_kni4CzhwFdKhvv8Au9dOupTk0owLV-j2rBcRSaBfLixvhc6iBAPCnU&_nc_zt=23&_nc_ht=scontent.fsal11-1.fna&_nc_gid=9vc0mPleRRSurgtOVbkE5A&oh=00_AfV4xrpuC1shHshj1EeYpO4m1CQ_1QRH4xHWQon8AwfzoA&oe=689C8B90" alt="Imagen Noticia 1">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">CF Marte Soyapango - Brasilia FC</h3>
+                        <p class="card-text">📝 𝐉𝐎𝐑𝐍𝐀𝐃𝐀 𝐔𝐍𝐎
+Caemos con dignidad.
+Este día, CF Marte Soyapango cayó 3-1 ante Brasilia FC. A pesar de jugar con uno menos desde el minuto 35, el equipo luchó hasta el final y logró descontar con gol de Luis Ruiz. Nos levantamos y seguimos trabajando. 🔴🔵
+</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal2-1.fna.fbcdn.net/v/t39.30808-6/526783476_757739480338972_2211562890465576931_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=UoWSRMUlPjgQ7kNvwGah67L&_nc_oc=AdloQPAVpQnEmC0Jp_OBo7qu1PfwwgGV1lzr0gUfldsnLUoWRNopaOdS4mpvpiTFbM4&_nc_zt=23&_nc_ht=scontent.fsal2-1.fna&_nc_gid=BAInvEgDgzrkHqem0KB7HA&oh=00_AfWEwxe6eXckMIirrtW95H-iT6shkRiZcDaAFHWtm3N9qA&oe=689C94C8" alt="Imagen Noticia 2">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">La nueva piel Soyapaneca</h3>
+                        <p class="card-text">𝙀𝙇 𝘼𝙕𝙐𝙇 𝙔 𝙍𝙊𝙅𝙊 𝙀𝙎𝙏Á𝙉 𝘿𝙀 𝙑𝙐𝙀𝙇𝙏𝘼! 🔴🔵
+CF Marte Soyapango presenta con orgullo sus nuevos uniformes local y visitante
+Volvemos a nuestras raíces, a los colores que nos definen,
+a la historia que nos impulsa y al espíritu que nunca se rinde.
+💙❤️ Este uniforme no es solo tela, es identidad.
+¡Somos Soyapango! ¡Somos Marte! ¡Somos pasión!</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal2-1.fna.fbcdn.net/v/t39.30808-6/516777748_740347482078172_3618147302807242299_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=Cyoow6DmgnQQ7kNvwEZJj-m&_nc_oc=AdkEmjM8XeHmOMhsqh7JlZNoU2QmOC2oUSEq_SWRM-2jK-N2OvL5BGZbzi5VcL8wl7A&_nc_zt=23&_nc_ht=scontent.fsal2-1.fna&_nc_gid=Web5n7sohvGugUjRuBBaXg&oh=00_AfUyObdQLf1rOAEXYb6PEUoVbLuQ8Z0hSAShrZU5PTAD5Q&oe=689C90C9" alt="Imagen Noticia 3">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">Encuentro con el Profe Hernan Dario Gomez</h3>
+                        <p class="card-text">Durante nuestra jornada de trabajo físico en el Parque Bicentenario, tuvimos la grata sorpresa de encontrarnos con el profesor Hernán Darío Gómez, "El Bolillo".
+Compartimos algunos momentos mientras observaba de manera respetuosa el trabajo que venimos desarrollando con el cuerpo técnico y los jugadores.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- PARTIDOS -->
+    <section class="section" style="background-color: #f0f0f0;">
+        <div class="container">
+            <h2 class="section-title">PRÓXIMOS PARTIDOS</h2>
+            <div class="cards-container">
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal2-1.fna.fbcdn.net/v/t39.30808-6/526740750_757739467005640_6257212235547142358_n.jpg?_nc_cat=101&ccb=1-7&_nc_sid=833d8c&_nc_ohc=_N-swp6ybZgQ7kNvwFo9DHE&_nc_oc=AdmqG-9deBd49EQFKUEPLGOU-BB8cj16_oM_a4On3y99oYvfR3aAmvQiL-C9ig8-w-c&_nc_zt=23&_nc_ht=scontent.fsal2-1.fna&_nc_gid=cAJOIm7URVwntDGFhBP1OA&oh=00_AfUbXAAbLJkpkKSQ9nCo6zInC9FKAebxamZI_pQh74YtnQ&oe=689CA6E8" alt="Escudo Rival 1">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">CF Marte Soyapango - C.D Santo Tomas Tejutla</h3>
+                        <p class="card-text">PARTIDAZOO! en el Óscar J. Regalado, Confiando en Dios que nos traeremos
+                            los 3 puntos a Soyapango, !VAMOS MARTE SOYA! !VAMOS ROJO Y AZUL!💙❤️
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal3-1.fna.fbcdn.net/v/t39.30808-6/526627658_757739450338975_5795195716049759654_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=833d8c&_nc_ohc=NXaRC-hKnjUQ7kNvwG0NK2V&_nc_oc=Adm-k5JA1lgfgqmirwN-0mudzRZoqssPe9-fCQdD6-BpX9SmEze1JekEVRnnMsxp3es&_nc_zt=23&_nc_ht=scontent.fsal3-1.fna&_nc_gid=Hmy6TdWCF8wZTj7Puv8Bcw&oh=00_AfVbse8BT4GN5avJ-uN9bP2Su-7IBvGJWyx5OPkqoR0v7A&oe=689CA391" alt="Escudo Rival 2">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">CF Marte Soyapango vs Vendaval Apopa</h3>
+                        <p class="card-text">Partido en nuestra casa, en nuestra cancha, en nuestro hogar. Nos enfrentamos en la jordnada 3
+                            ante Vendaval de APOPA como siempre pidiendole a DIOS que nos guie en nuestro camino
+                            y nos de fuerza, VAMOS SOYAPANGO!💙❤️
+                        </p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-img">
+                        <img src="https://scontent.fsal2-1.fna.fbcdn.net/v/t39.30808-6/527696330_757739443672309_5030208456856524628_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=833d8c&_nc_ohc=YXLdW-LMf8AQ7kNvwG0f1AU&_nc_oc=AdmegKV8r6DG-Bi_tFJe6OmZwYyXCOk5_v5JeW-cqc_BgjWCjFmHkiyJYhNh9bD_7kI&_nc_zt=23&_nc_ht=scontent.fsal2-1.fna&_nc_gid=bbogG9f3dA3jTEREi4HeSg&oh=00_AfVaRXkAHgnGbAFEARRg2nw466_5ASnh440QBNA6KYvJLQ&oe=689CAEC6" alt="Escudo Rival 3">
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title">CF Marte Soyapango vs Atletico Belen</h3>
+                        <p class="card-text">Partido fuera de casa, asi es la jornada 3 la jugaremos en la CANCHA LAS DELICIAS, desearle un gran proximo
+                            partido para los nuestros y poder llevarnos los 3 puntos a casa.💙❤️
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-contact">
+                    <h3>CONTACTO</h3>
+                    <div class="contact-item">
+                        <div class="contact-icon">📱</div>
+                        <div class="contact-text">
+                            <a href="tel:+50376702189" class="contact-link">+503 7670 2189</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div class="contact-text">
+                            <a href="mailto:cfmartesoyapango@gmail.com" class="contact-link">cfmartesoyapango@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div class="contact-text">
+                            <a href="https://www.google.com/maps/place/jorgito+melendez/data=!4m2!3m1!1s0x8f63376d19000001:0x28b8468180fb16b3?sa=X&ved=1t:242&ictx=111" target="_blank" class="contact-link">Estadio Jorgito Melendez, Soyapango, El Salvador</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 CF Marte Soyapango. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+    <script>
+        // SLIDER FUNCTIONALITY
+        document.addEventListener('DOMContentLoaded', function() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.slider-dot');
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                slides.forEach(slide => slide.classList.remove('active'));
+                dots.forEach(dot => dot.classList.remove('active'));
+                
+                slides[index].classList.add('active');
+                dots[index].classList.add('active');
+                currentSlide = index;
+            }
+            
+            function nextSlide() {
+                let next = (currentSlide + 1) % slides.length;
+                showSlide(next);
+            }
+            
+            // Auto-advance slider
+            setInterval(nextSlide, 5000);
+            
+            // Dot navigation
+            dots.forEach((dot, index) => {
+                dot.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
